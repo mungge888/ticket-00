@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>00티켓 | 잠자는 상품권 3분 정산</title>
+<meta name="description" content="신세계·롯데·현대·컬쳐랜드·스타벅스 등 상품권 8종을 오늘 시세로. 팔면 3분 만에 통장으로, 살 땐 최대 6% 할인. 수수료 0원.">
+<meta name="theme-color" content="#FF6B00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF6B00'/%3E%3Cpath d='M8 9h16a1 1 0 0 1 1 1v3.4a2.6 2.6 0 0 0 0 5.2V22a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-3.4a2.6 2.6 0 0 0 0-5.2V10a1 1 0 0 1 1-1z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M16 11.5v9' stroke='%23fff' stroke-width='1.6' stroke-dasharray='2 2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+:root{
+  --cream:#FFF8F0;
+  --cream-2:#FFF3E6;
+  --paper:#FFFFFF;
+  --orange:#FF6B00;
+  --orange-l:#FF8A2B;
+  --orange-d:#DB5800;
+  --orange-soft:#FFF0E2;
+  --mint:#00B87C;
+  --mint-d:#009363;
+  --mint-soft:#E4FAF2;
+  --ink:#2A1B10;
+  --sub:#6B5646;
+  --muted:#A08A78;
+  --hair:#F5E9DB;
+  --r-xl:34px;
+  --r-lg:28px;
+  --r-md:22px;
+  --r-sm:16px;
+  --sh:0 10px 30px rgba(74,41,12,.07);
+  --sh-hover:0 20px 44px rgba(74,41,12,.13);
+  --sh-orange:0 14px 30px rgba(255,107,0,.3);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+section[id]{scroll-margin-top:96px}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.015em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;
+}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;display:inline-block}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:54px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;
+  font-size:16px;font-weight:800;letter-spacing:-.02em;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(2px) scale(.99)}
+.btn-primary{background:linear-gradient(135deg,#FF8A2B,var(--orange) 55%,#F85D00);color:#fff;box-shadow:var(--sh-orange)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(255,107,0,.36)}
+.btn-cream{background:#fff;color:var(--orange-d);box-shadow:0 10px 24px rgba(120,50,0,.22)}
+.btn-cream:hover{transform:translateY(-2px)}
+.btn-glass{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn-glass:hover{background:rgba(255,255,255,.26)}
+.btn-ghost{background:#FFF6EA;color:var(--sub);box-shadow:inset 0 0 0 2px var(--hair)}
+.btn-ghost:hover{background:#FFEFDD;color:var(--ink)}
+.btn-sm{height:46px;padding:0 20px;font-size:14.5px}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,248,240,.92);
+  backdrop-filter:saturate(160%) blur(14px);
+  box-shadow:0 6px 24px rgba(255,107,0,.07);
+}
+.topbar-in{height:80px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{
+  width:44px;height:44px;border-radius:15px;flex:none;
+  background:linear-gradient(140deg,#FF9A3C,#FF6B00 62%,#F05200);
+  display:grid;place-items:center;box-shadow:0 8px 18px rgba(255,107,0,.32);
+}
+.brand-word{display:flex;flex-direction:column;line-height:1.05}
+.brand-word b{font-size:21px;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.brand-word small{font-size:9.5px;font-weight:800;letter-spacing:.18em;color:var(--muted);margin-top:3px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{font-size:15px;font-weight:700;color:var(--sub);padding:9px 15px;border-radius:999px;transition:background .15s,color .15s}
+.nav a:hover{background:#FFF1E2;color:var(--ink)}
+.nav a.on{background:#FFEBD8;color:var(--orange-d)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.live-pill{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:12.5px;font-weight:800;color:var(--mint-d);
+  background:var(--mint-soft);padding:9px 14px;border-radius:999px;
+}
+.live-pill .dot{position:relative;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- hero ---------- */
+.hero-sec{padding:26px 0 0}
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  border-radius:var(--r-xl);
+  padding:46px 46px 34px;
+  background:
+    radial-gradient(100% 120% at 100% 0%, #FFA340 0%, rgba(255,163,64,0) 58%),
+    radial-gradient(90% 90% at 0% 110%, #FF5200 0%, rgba(255,82,0,0) 62%),
+    linear-gradient(135deg,#FF8422 0%,#FF6B00 55%,#F55A00 100%);
+  box-shadow:0 26px 60px rgba(255,107,0,.22);
+}
+.deco{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.deco-1{width:280px;height:280px;top:-120px;right:340px}
+.deco-2{width:150px;height:150px;bottom:-60px;right:120px;background:rgba(255,255,255,.09)}
+.deco-3{width:70px;height:70px;top:38px;right:70px;background:rgba(0,184,124,.55);filter:blur(1px)}
+.deco-ring{position:absolute;width:200px;height:200px;border-radius:50%;border:18px solid rgba(255,255,255,.1);top:-70px;left:44%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:center}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.2);border-radius:999px;padding:9px 16px;
+  font-size:13px;font-weight:800;letter-spacing:-.01em;
+}
+.hero h1{
+  margin-top:20px;
+  font-size:clamp(38px,4.4vw,58px);line-height:1.16;letter-spacing:-.05em;font-weight:800;
+  text-shadow:0 2px 0 rgba(160,60,0,.08);
+}
+.hero-hl{
+  display:inline-block;color:#053B28;background:#2BE39B;
+  padding:0 .18em;margin:0 .04em;border-radius:16px;
+  box-shadow:0 8px 18px rgba(0,90,60,.18);
+  transform:rotate(-1.2deg);
+}
+.hero-sub{margin-top:18px;font-size:16.5px;line-height:1.72;color:rgba(255,255,255,.94);max-width:470px}
+.hero-sub b{color:#fff;font-weight:800;box-shadow:inset 0 -0.42em 0 rgba(255,255,255,.18)}
+.hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-trust{margin-top:26px;display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.86)}
+.hero-trust span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* hero widget */
+.widget{
+  position:relative;background:#fff;color:var(--ink);
+  border-radius:26px;padding:20px 22px 16px;
+  box-shadow:0 26px 54px rgba(120,46,0,.26);
+}
+.widget-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.widget-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--mint-d)}
+.widget-time{font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.widget-big{margin-top:10px}
+.widget-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.widget-big strong{display:block;font-size:62px;line-height:1.02;font-weight:800;letter-spacing:-.055em;color:var(--orange);font-variant-numeric:tabular-nums}
+.widget-big strong span{font-size:26px;margin-left:2px;color:var(--orange-d)}
+.widget-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px}
+.widget-list li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.widget-list li:last-child{border-bottom:0}
+.wl-mark{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none}
+.wl-name{font-weight:700;color:var(--sub)}
+.wl-rate{margin-left:auto;font-weight:800;color:var(--mint-d);font-variant-numeric:tabular-nums}
+.widget-foot{margin-top:12px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.widget-sticker{
+  position:absolute;top:-16px;right:16px;transform:rotate(6deg);
+  background:var(--mint);color:#fff;font-size:12.5px;font-weight:800;
+  padding:7px 13px;border-radius:999px;box-shadow:0 10px 20px rgba(0,150,100,.3);
+}
+
+/* steps */
+.steps{position:relative;margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{
+  display:flex;align-items:center;gap:12px;min-width:0;
+  background:rgba(255,255,255,.95);border-radius:20px;padding:14px 16px;
+  box-shadow:0 10px 22px rgba(120,46,0,.14);
+}
+.step-emoji{width:42px;height:42px;flex:none;border-radius:14px;background:#FFF1E3;display:grid;place-items:center;font-size:20px}
+.step:nth-child(1) .step-emoji{background:#FFE8D2}
+.step:nth-child(2) .step-emoji{background:#DDF8ED}
+.step:nth-child(3) .step-emoji{background:#FFF3CF}
+.step-txt{min-width:0}
+.step-txt b{display:block;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.step-txt small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-time{margin-left:auto;flex:none;font-size:11px;font-weight:800;color:var(--orange-d);background:var(--orange-soft);padding:5px 9px;border-radius:999px}
+
+/* ---------- sections ---------- */
+.sec{padding:64px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sec-kicker{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--orange-d)}
+.sec-title{margin-top:8px;font-size:clamp(27px,3vw,36px);font-weight:800;letter-spacing:-.05em;line-height:1.25;color:var(--ink)}
+.sec-desc{margin-top:9px;font-size:14.5px;color:var(--sub);max-width:560px}
+.sec-side{font-size:13px;color:var(--muted);font-weight:600;text-align:right;line-height:1.75}
+.sec-side b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- mode switch ---------- */
+.switch{
+  margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  background:#FFEEDC;border-radius:26px;padding:8px;max-width:720px;
+}
+.switch-btn{
+  appearance:none;border:0;cursor:pointer;
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  min-height:68px;padding:10px 20px;border-radius:21px;
+  background:transparent;color:var(--sub);
+  font-size:17px;font-weight:800;letter-spacing:-.035em;
+  transition:background .18s,color .18s,box-shadow .18s,transform .12s;
+}
+.switch-btn .sw-emoji{font-size:20px;line-height:1}
+.switch-btn .sw-sub{font-size:11.5px;font-weight:700;color:var(--muted);background:#fff;padding:3px 8px;border-radius:999px}
+.switch-btn[aria-selected="true"]{
+  background:#fff;color:var(--orange-d);
+  box-shadow:0 8px 20px rgba(255,107,0,.18);
+}
+.switch-btn[aria-selected="true"] .sw-sub{color:var(--orange-d);background:var(--orange-soft)}
+.switch-btn:active{transform:scale(.995)}
+
+/* ---------- rate tiles ---------- */
+.tiles{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{
+  position:relative;background:#fff;border-radius:26px;padding:18px 18px 16px;
+  box-shadow:var(--sh);cursor:pointer;
+  display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s;
+}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sh-hover)}
+.tile:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(255,107,0,.35),var(--sh-hover)}
+.tile.sel{background:#FFFCF7;box-shadow:0 0 0 3px var(--orange),0 16px 34px rgba(255,107,0,.18)}
+.tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tile-mark{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;font-size:23px;font-weight:800;letter-spacing:-.04em;flex:none}
+.tile-tag{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap;letter-spacing:-.02em}
+.tag-mint{background:var(--mint-soft);color:var(--mint-d)}
+.tag-orange{background:var(--orange-soft);color:var(--orange-d)}
+.tile.sel .tag-mint{background:var(--mint);color:#fff}
+.tile.sel .tag-orange{background:var(--orange);color:#fff}
+.tile-name{margin-top:14px;font-size:16.5px;font-weight:800;line-height:1.32;letter-spacing:-.038em;color:var(--ink);min-height:44px}
+.tile-note{margin-top:4px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45}
+.tile-foot{margin-top:14px;display:flex;align-items:center;gap:10px}
+.tile-price{min-width:0}
+.tile-price small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.tile-price b{display:block;font-size:17px;font-weight:800;letter-spacing:-.04em;color:var(--orange-d);margin-top:1px}
+.tile-go{
+  margin-left:auto;flex:none;width:34px;height:34px;border-radius:999px;
+  display:grid;place-items:center;background:var(--cream-2);color:var(--orange-d);
+  font-size:16px;font-weight:800;transition:background .16s,color .16s;
+}
+.tile:hover .tile-go{background:var(--orange-soft)}
+.tile.sel .tile-go{background:var(--orange);color:#fff}
+.rate-note{
+  margin-top:18px;display:flex;gap:9px;align-items:flex-start;
+  background:#FFF3E6;border-radius:18px;padding:14px 18px;
+  font-size:12px;line-height:1.65;color:#8A5C1E;font-weight:600;
+}
+.rate-note span{min-width:0}
+
+/* ---------- apply ---------- */
+.apply-wrap{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.form-card{background:#fff;border-radius:30px;box-shadow:var(--sh);padding:26px 26px 24px}
+.form-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.form-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.04em}
+.form-title .ft-emoji{font-size:22px}
+.form-stamp{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.notice-demo{
+  margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+  background:#FFF6E5;border-radius:18px;padding:13px 15px;
+  font-size:12px;line-height:1.6;color:#8A5C1E;font-weight:600;
+}
+.notice-demo b{color:#6E4410;font-weight:800}
+.notice-demo .nd-emoji{font-size:15px;line-height:1.4;flex:none}
+.fgrid{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:7px;letter-spacing:-.02em}
+.field label .opt{font-size:11px;font-weight:700;color:var(--muted);margin-left:auto}
+.field label .req{color:var(--orange);font-size:11.5px;font-weight:800}
+.inp,select.inp,textarea.inp{
+  width:100%;height:54px;border:2px solid transparent;border-radius:16px;background:#FFFBF6;
+  padding:0 15px;font-size:15px;font-weight:600;color:var(--ink);font-family:inherit;
+  transition:border-color .15s,box-shadow .15s,background .15s;appearance:none;
+}
+textarea.inp{height:78px;padding:13px 15px;line-height:1.6;resize:vertical}
+select.inp{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A08A78' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+}
+.inp::placeholder{color:#BBAA99;font-weight:500}
+.inp:focus{outline:none;background:#fff;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,107,0,.12)}
+.inp[aria-invalid="true"]{border-color:#E5584E;background:#FFF6F5;box-shadow:0 0 0 4px rgba(229,88,78,.1)}
+.hint{margin-top:6px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.err{margin-top:6px;font-size:11.5px;font-weight:700;color:#D4483F;display:none}
+.field.bad .err{display:block}
+.inp-unit{position:relative}
+.inpex{padding-right:44px}
+.unit{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:var(--muted);pointer-events:none}
+.face-line{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--cream-2);border-radius:16px;padding:13px 16px;font-size:13px;font-weight:700;color:var(--sub);
+}
+.face-line b{font-size:17px;font-weight:800;color:var(--orange-d);font-variant-numeric:tabular-nums}
+.agree{display:flex;align-items:flex-start;gap:10px;margin-top:20px;background:#FFFBF6;border-radius:16px;padding:14px 15px}
+.agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--orange);flex:none}
+.agree label{font-size:12.5px;line-height:1.55;color:var(--sub);font-weight:600}
+.agree a{color:var(--orange-d);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.agree.bad{background:#FFF3F2}
+.agree.bad label{color:#C0392F}
+.form-foot{display:flex;gap:10px;margin-top:16px}
+.form-foot .btn{height:56px}
+.form-foot .btn-ghost{flex:0 0 112px}
+.form-foot .btn-primary{flex:1}
+
+/* calc card */
+.apply-side{position:sticky;top:104px;align-self:start;display:grid;gap:14px}
+.calc{
+  background:#fff;border-radius:30px;box-shadow:var(--sh);
+  overflow:hidden;
+}
+.trust-mini{background:#fff;border-radius:24px;box-shadow:var(--sh);padding:16px 18px;display:grid;gap:10px}
+.trust-mini .tm-row{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.45}
+.trust-mini .tm-ic{width:30px;height:30px;border-radius:11px;background:var(--cream-2);display:grid;place-items:center;font-size:14px;flex:none}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 24px 0}
+.calc-title{font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--sub)}
+.calc-chip{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.calc-chip.mint{background:var(--mint-soft);color:var(--mint-d)}
+.calc-chip.orange{background:var(--orange-soft);color:var(--orange-d)}
+.calc-amount{
+  margin-top:6px;padding:8px 24px 22px;
+  display:flex;align-items:flex-end;gap:5px;flex-wrap:wrap;
+  background:linear-gradient(180deg,#FFFAF2,#FFFFFF);
+}
+.calc-amount strong{font-size:clamp(40px,4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.055em;color:var(--mint-d);font-variant-numeric:tabular-nums;transition:color .15s}
+.calc-amount strong.pay{color:var(--orange-d)}
+.calc-amount .unit{position:static;transform:none;font-size:20px;font-weight:800;color:var(--muted);padding-bottom:7px}
+.calc-sub{padding:0 24px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.calc-list{margin:18px 0 0;padding:0 24px}
+.brk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.brk-row:last-child{border-bottom:0}
+.brk-row dt{color:var(--sub);font-weight:600;margin:0}
+.brk-row dd{margin:0;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.brk-row.total{margin-top:4px;background:var(--cream-2);border-radius:14px;padding:13px 14px;border-bottom:0}
+.brk-row.total dt{color:var(--ink);font-weight:800}
+.brk-row.total dd{font-size:16px}
+.calc-warn{
+  display:none;gap:8px;align-items:flex-start;margin:14px 24px 0;
+  background:#FFF6E5;border-radius:14px;padding:11px 13px;
+  font-size:11.5px;line-height:1.55;color:#8A5C1E;font-weight:700;
+}
+.calc-warn.show{display:flex}
+.calc-btn{margin:18px 24px 0;width:calc(100% - 48px);height:58px}
+.calc-foot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:0 24px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.calc-note{margin:10px 24px 22px;font-size:11px;line-height:1.6;color:var(--muted);text-align:center}
+
+/* mode chip in apply head */
+.sec-tools{margin-left:auto;text-align:right;font-size:13px;color:var(--muted);font-weight:600;line-height:1.75}
+.sec-hours{margin-top:10px}
+.sec-hours b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.mode-chip{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;
+  border-radius:999px;padding:10px 16px;cursor:pointer;border:0;
+  font-size:13.5px;font-weight:800;color:var(--ink);box-shadow:var(--sh);
+  transition:transform .15s,box-shadow .15s;
+}
+.mode-chip:hover{transform:translateY(-1px);box-shadow:var(--sh-hover)}
+.mode-chip .mc-swap{font-size:11.5px;font-weight:800;color:var(--orange-d);background:var(--orange-soft);padding:4px 9px;border-radius:999px}
+
+/* ---------- live feed ---------- */
+.feed-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--muted);font-weight:700}
+.feed-head .live-badge{display:inline-flex;align-items:center;gap:6px;background:#FFE9E4;color:#D6402C;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.feed{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feed-item{
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border-radius:22px;padding:14px 16px;
+  box-shadow:var(--sh);
+  animation:bubble .35s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes bubble{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.feed-item.flash{box-shadow:0 0 0 3px var(--mint),0 18px 36px rgba(0,184,124,.18);background:#F7FFFB}
+.fi-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:18px;font-weight:800;flex:none}
+.fi-main{min-width:0;flex:1}
+.fi-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.fi-name{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-amt{margin-left:auto;font-size:14px;font-weight:800;color:var(--orange-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fi-amt.out{color:var(--sub)}
+.fi-meta{margin-top:3px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--muted);flex-wrap:wrap}
+.st-no{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fi-type{color:var(--sub);font-weight:700}
+.fi-chip{margin-left:auto;flex:none;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.chip-done{background:var(--mint-soft);color:var(--mint-d)}
+.chip-check{background:#EAF1FF;color:#2B5FD9}
+.chip-wait{background:var(--orange-soft);color:var(--orange-d)}
+.feed-foot{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--muted)}
+.feed-counts{display:flex;gap:8px;flex-wrap:wrap}
+.feed-counts span{background:#fff;border-radius:999px;padding:6px 12px;box-shadow:var(--sh)}
+.feed-counts b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- guide ---------- */
+.guide-grid{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g-card{background:#fff;border-radius:26px;padding:24px;box-shadow:var(--sh)}
+.g-emoji{width:56px;height:56px;border-radius:19px;display:grid;place-items:center;font-size:26px}
+.g-emoji.o{background:var(--orange-soft)}
+.g-emoji.m{background:var(--mint-soft)}
+.g-emoji.y{background:#FFF6DC}
+.g-card h3{margin-top:16px;font-size:18px;font-weight:800;letter-spacing:-.04em}
+.g-card p{margin-top:7px;font-size:13px;line-height:1.7;color:var(--sub);font-weight:600}
+.g-card p b{color:var(--ink);font-weight:800}
+.g-mini{margin-top:14px;background:var(--cream-2);border-radius:14px;padding:10px 13px;display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--sub)}
+.g-mini b{color:var(--orange-d);font-weight:800}
+
+.faq{margin-top:18px;display:grid;gap:10px}
+.faq details{background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.faq summary{
+  list-style:none;cursor:pointer;padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q-ico{
+  width:26px;height:26px;flex:none;border-radius:999px;background:var(--orange-soft);
+  color:var(--orange-d);display:grid;place-items:center;font-size:0;font-weight:800;line-height:1;
+}
+.faq summary .q-ico::before{content:'+';font-size:16px;line-height:1}
+.faq details[open] summary .q-ico::before{content:'−'}
+.faq details[open] summary{color:var(--orange-d)}
+.faq details[open] summary .q-ico{background:var(--orange);color:#fff}
+.faq .faq-a{padding:0 20px 18px;font-size:13px;line-height:1.75;color:var(--sub);font-weight:600;max-width:860px}
+
+/* ---------- footer ---------- */
+.site-foot{margin-top:72px;background:#FFEEDC;padding:44px 0 40px}
+.foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px}
+.foot-brand .brand-mark{width:40px;height:40px;border-radius:14px}
+.foot-desc{margin-top:14px;max-width:420px;font-size:12.5px;line-height:1.75;color:var(--sub);font-weight:600}
+.foot-info{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:12px;color:var(--sub);font-weight:600;align-content:start}
+.foot-info dt{color:var(--muted);font-weight:700}
+.foot-legal{margin-top:30px;padding-top:18px;border-top:1px solid #F3DFC9;font-size:11px;line-height:1.75;color:#9C8672;font-weight:600}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;background:#fff;border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;color:var(--orange-d)}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:100;background:rgba(58,31,8,.42);
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(6px);
+}
+.overlay.open{display:flex;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:420px;background:#fff;border-radius:30px;
+  box-shadow:0 30px 70px rgba(58,31,8,.3);overflow:hidden;
+  animation:pop .24s cubic-bezier(.2,.9,.3,1.25);
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-top{padding:30px 26px 14px;text-align:center}
+.modal-ic{
+  width:68px;height:68px;border-radius:24px;margin:0 auto 14px;
+  background:var(--mint-soft);color:var(--mint-d);display:grid;place-items:center;
+  font-size:30px;box-shadow:0 12px 26px rgba(0,184,124,.16);
+}
+.modal-top h3{font-size:21px;font-weight:800;letter-spacing:-.045em}
+.modal-top p{margin-top:7px;font-size:13px;font-weight:600;color:var(--sub)}
+.modal-body{padding:14px 26px 0}
+.modal-amount{background:var(--cream-2);border-radius:20px;padding:16px 18px;text-align:center}
+.modal-amount small{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+.modal-amount strong{display:block;margin-top:2px;font-size:32px;font-weight:800;letter-spacing:-.05em;color:var(--mint-d);font-variant-numeric:tabular-nums}
+.modal-amount strong.pay{color:var(--orange-d)}
+.m-rows{margin-top:14px}
+.m-row{display:flex;justify-content:space-between;gap:14px;padding:8px 2px;font-size:12.5px;font-weight:600}
+.m-row dt{color:var(--muted);margin:0}
+.m-row dd{margin:0;font-weight:800;color:var(--ink);text-align:right}
+.m-no{font-variant-numeric:tabular-nums;color:var(--orange-d)}
+.modal-note{margin-top:12px;background:#FFF6E5;border-radius:14px;padding:11px 13px;font-size:11px;line-height:1.6;color:#8A5C1E;font-weight:700}
+.modal-foot{display:flex;gap:10px;padding:16px 26px 24px}
+.modal-foot .btn{flex:1;height:54px;font-size:15px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+  background:#3A2008;color:#fff;font-size:13.5px;font-weight:800;
+  padding:13px 20px;border-radius:999px;box-shadow:0 16px 34px rgba(58,31,8,.28);
+  opacity:0;pointer-events:none;transition:all .25s;z-index:120;
+  max-width:calc(100% - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- mobile sticky bar ---------- */
+.mobar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+  box-shadow:0 -10px 30px rgba(74,41,12,.12);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  align-items:center;gap:12px;
+}
+.mobar-txt{min-width:0}
+.mobar-txt small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.mobar-txt strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.04em;color:var(--mint-d);font-variant-numeric:tabular-nums;line-height:1.2}
+.mobar-txt strong.pay{color:var(--orange-d)}
+.mobar .btn{margin-left:auto;height:52px;padding:0 22px;font-size:15px;flex:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{padding:38px 34px 30px}
+  .hero-grid{gap:30px}
+  .widget-big strong{font-size:54px}
+}
+@media (max-width:980px){
+  .nav{display:none}
+  .topbar-in{height:72px;gap:14px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-sub{max-width:none}
+  .widget{max-width:460px}
+  .apply-wrap{grid-template-columns:minmax(0,1fr)}
+  .apply-side{position:static;order:-1}
+  .guide-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .feed{grid-template-columns:1fr}
+  .sec{padding-top:52px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .topbar-in{height:68px;gap:10px}
+  .brand-mark{width:40px;height:40px;border-radius:14px}
+  .brand{gap:9px}
+  .brand-word b{font-size:19px}
+  .brand-word small{font-size:8.5px;letter-spacing:.14em}
+  .live-pill{display:none}
+  .top-right{gap:8px}
+  .top-right .btn-sm{height:44px;padding:0 17px;font-size:13.5px;gap:6px}
+  .hero-sec{padding-top:14px}
+  .hero{padding:26px 20px 22px;border-radius:28px}
+  .hero-kicker{font-size:12px;padding:8px 13px}
+  .hero h1{margin-top:16px;font-size:33px;line-height:1.2}
+  .hero-hl{border-radius:12px}
+  .hero-sub{margin-top:14px;font-size:14.5px;line-height:1.7}
+  .hero-cta{margin-top:20px;gap:9px}
+  .hero-cta .btn{flex:1 1 auto;min-width:140px;height:50px;padding:0 18px;font-size:14.5px}
+  .hero-trust{display:none}
+  .widget{padding:18px 18px 14px;border-radius:22px}
+  .widget-big strong{font-size:48px}
+  .widget-list{display:none}
+  .widget-foot{margin-top:10px}
+  .steps{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .step{flex-direction:column;justify-content:center;gap:5px;padding:11px 6px;border-radius:16px;text-align:center}
+  .step-emoji{width:34px;height:34px;border-radius:12px;font-size:17px}
+  .step-txt b{font-size:12.5px;letter-spacing:-.04em}
+  .step-txt small{display:none}
+  .step-time{display:none}
+  .sec-title{font-size:26px}
+  .sec-desc{font-size:13.5px}
+  .sec-side{display:none}
+  .sec-tools{margin-left:0;margin-top:8px;text-align:left;width:100%}
+  .sec-head{gap:8px}
+  .sec-hours{display:none}
+  .mode-chip{padding:9px 14px;font-size:12.5px}
+  .switch{margin-top:16px;border-radius:22px;padding:6px;gap:6px;max-width:none}
+  .switch-btn{min-height:56px;padding:8px 10px;border-radius:17px;font-size:13.5px;gap:6px;flex-direction:column;gap:3px}
+  .switch-btn .sw-emoji{font-size:18px}
+  .switch-btn .sw-sub{font-size:10.5px;padding:2px 7px}
+  .tiles{margin-top:16px;gap:10px}
+  .tile{padding:14px 13px 13px;border-radius:22px}
+  .tile-mark{width:46px;height:46px;border-radius:15px;font-size:19px}
+  .tile-tag{font-size:10.5px;padding:5px 8px}
+  .tile-name{margin-top:11px;font-size:14px;line-height:1.3;min-height:37px;letter-spacing:-.045em}
+  .tile-note{font-size:10.5px;margin-top:3px}
+  .tile-foot{margin-top:10px;gap:6px}
+  .tile-price small{font-size:9.5px}
+  .tile-price b{font-size:14.5px}
+  .tile-go{width:28px;height:28px;font-size:14px}
+  .rate-note{font-size:11px;padding:12px 14px;border-radius:16px;margin-top:14px}
+  .apply-wrap{margin-top:16px;gap:14px}
+  .apply-side{gap:0}
+  .trust-mini{display:none}
+  .form-card{padding:18px 16px 18px;border-radius:26px}
+  .form-title{font-size:17px}
+  .form-stamp{display:none}
+  .notice-demo{font-size:11px;padding:11px 13px;border-radius:15px;margin-top:13px}
+  .fgrid{margin-top:14px;grid-template-columns:minmax(0,1fr);gap:12px}
+  .inp,select.inp,textarea.inp{height:52px;border-radius:15px;font-size:14.5px}
+  .form-foot .btn{height:54px}
+  .form-foot .btn-ghost{flex:0 0 92px}
+  .calc{border-radius:26px}
+  .calc-head{padding:18px 18px 0}
+  .calc-title{font-size:14.5px}
+  .calc-amount{padding:6px 18px 18px}
+  .calc-amount strong{font-size:40px}
+  .calc-sub{padding:0 18px;font-size:11.5px}
+  .calc-list{padding:0 18px;margin-top:14px}
+  .brk-row{font-size:12.5px;padding:10px 0}
+  .calc-warn{margin-left:18px;margin-right:18px}
+  .calc-btn{width:calc(100% - 36px);margin:16px 18px 0;height:54px}
+  .calc-foot{padding:0 18px;font-size:11px}
+  .calc-note{margin:9px 18px 18px;font-size:10.5px}
+  .feed{gap:9px;margin-top:14px}
+  .feed-item{padding:12px 13px;border-radius:18px;gap:10px}
+  .fi-mark{width:40px;height:40px;border-radius:13px;font-size:16px}
+  .fi-name{font-size:12.5px}
+  .fi-amt{font-size:13px}
+  .fi-meta{font-size:10px;gap:6px}
+  .fi-chip{font-size:10px;padding:5px 8px}
+  .guide-grid{gap:12px}
+  .g-card{padding:20px;border-radius:22px}
+  .g-card h3{font-size:17px}
+  .faq summary{padding:16px;font-size:13.5px}
+  .faq .faq-a{padding:0 16px 16px;font-size:12.5px}
+  .site-foot{margin-top:52px;padding:32px 0 calc(30px + 76px)}
+  .foot-info{grid-template-columns:auto 1fr}
+  .mobar{display:flex}
+  .modal-top{padding:26px 20px 12px}
+  .modal-body{padding:12px 20px 0}
+  .modal-foot{padding:14px 20px 20px}
+  .toast{bottom:96px}
+}
+@media (max-width:390px){
+  .hero h1{font-size:30px}
+  .tiles{gap:8px}
+  .tile-name{font-size:13px;min-height:34px}
+  .fi-amt{font-size:12px}
+  .mobar .btn{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="00티켓 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7.5h16v3a2.6 2.6 0 0 0 0 5.2v3.1H4v-3.1a2.6 2.6 0 0 0 0-5.2V7.5z"/>
+          <path d="M14.2 8v9" stroke-dasharray="2 2.6"/>
+        </svg>
+      </span>
+      <span class="brand-word"><b>00티켓</b><small>00 TICKET</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#rates" class="on">오늘 시세</a>
+      <a href="#apply">팔기 · 구매</a>
+      <a href="#status">정산 소식</a>
+      <a href="#guide">이용 안내</a>
+    </nav>
+    <div class="top-right">
+      <span class="live-pill"><span class="dot"></span>실시간 정산 중</span>
+      <a class="btn btn-primary btn-sm" href="#apply">3분 만에 팔기</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-sec">
+    <div class="wrap">
+      <div class="hero">
+        <span class="deco deco-1" aria-hidden="true"></span>
+        <span class="deco deco-2" aria-hidden="true"></span>
+        <span class="deco deco-3" aria-hidden="true"></span>
+        <span class="deco-ring" aria-hidden="true"></span>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker">🎟️ 상품권 8종 · 원화 매입 &amp; 구매</span>
+            <h1>잠자는 상품권,<br><span class="hero-hl">3분 만에</span> 내 통장으로! 💸</h1>
+            <p class="hero-sub">
+              신세계·롯데·현대부터 컬쳐랜드·스타벅스까지.
+              <b>오늘 시세 그대로</b>, 수수료 0원으로 바로 정산해 드려요.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-cream" href="#apply">지금 팔기 시작
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-glass" href="#rates">오늘 시세 보기</a>
+            </div>
+            <div class="hero-trust">
+              <span>⚡ 평균 3분 정산</span>
+              <span>🔒 계좌정보는 정산에만</span>
+              <span>🙅 숨은 수수료 0원</span>
+            </div>
+          </div>
+
+          <div class="widget" aria-label="실시간 최고 매입률">
+            <span class="widget-sticker">수수료 0원</span>
+            <div class="widget-top">
+              <span class="widget-live"><span class="dot"></span>실시간 최고가</span>
+              <span class="widget-time" id="quoteTime">16:32:10</span>
+            </div>
+            <div class="widget-big">
+              <span class="widget-label">신세계 상품권 매입률</span>
+              <strong class="num">93<span>%</span></strong>
+            </div>
+            <ul class="widget-list">
+              <li>
+                <span class="wl-mark" style="background:#FFECEF;color:#E23B5B">롯</span>
+                <span class="wl-name">롯데 상품권</span>
+                <span class="wl-rate">92%</span>
+              </li>
+              <li>
+                <span class="wl-mark" style="background:#E4FAF2;color:#009363">컬</span>
+                <span class="wl-name">컬쳐랜드 상품권</span>
+                <span class="wl-rate">90%</span>
+              </li>
+              <li>
+                <span class="wl-mark" style="background:#E9F7EE;color:#1D7A45">스</span>
+                <span class="wl-name">스타벅스 e-Gift</span>
+                <span class="wl-rate">91%</span>
+              </li>
+            </ul>
+            <div class="widget-foot">🎫 10만 원권 1매 기준 · 예시 요율</div>
+          </div>
+        </div>
+
+        <div class="steps" aria-label="3단계 정산 안내">
+          <div class="step">
+            <span class="step-emoji" aria-hidden="true">📝</span>
+            <span class="step-txt"><b>1. 신청</b><small>종류·금액만 고르면 끝</small></span>
+            <span class="step-time">30초</span>
+          </div>
+          <div class="step">
+            <span class="step-emoji" aria-hidden="true">🔍</span>
+            <span class="step-txt"><b>2. 확인</b><small>핀번호·권종 확인</small></span>
+            <span class="step-time">5분</span>
+          </div>
+          <div class="step">
+            <span class="step-emoji" aria-hidden="true">💸</span>
+            <span class="step-txt"><b>3. 입금</b><small>내 계좌로 바로</small></span>
+            <span class="step-time">즉시</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RATES ================= -->
+  <section class="sec" id="rates">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">오늘의 시세 🎟️</span>
+          <h2 class="sec-title">어떤 상품권을 갖고 계세요?</h2>
+          <p class="sec-desc">팔기·구매 탭을 골라 오늘 시세를 보고, 상품권을 콕 누르면 신청서에 바로 담겨요.</p>
+        </div>
+        <div class="sec-side">
+          기준 <b>10만 원권</b> · 예시 요율<br>
+          최근 갱신 <b id="boardTime">16:32</b>
+        </div>
+      </div>
+
+      <div class="switch" role="tablist" aria-label="거래 종류">
+        <button type="button" class="switch-btn" id="tabBuy" role="tab" aria-selected="true" aria-controls="rateRows" data-mode="buy">
+          <span class="sw-emoji" aria-hidden="true">💸</span>
+          <span>내 상품권 팔기</span>
+          <span class="sw-sub">매입</span>
+        </button>
+        <button type="button" class="switch-btn" id="tabSell" role="tab" aria-selected="false" aria-controls="rateRows" data-mode="sell" tabindex="-1">
+          <span class="sw-emoji" aria-hidden="true">🛒</span>
+          <span>상품권 구매하기</span>
+          <span class="sw-sub">할인</span>
+        </button>
+      </div>
+
+      <div class="tiles" id="rateRows" role="tabpanel" aria-labelledby="tabBuy"></div>
+
+      <div class="rate-note">
+        <span aria-hidden="true">ℹ️</span>
+        <span>표시 요율은 시안용 예시예요. 실제 시세는 발행사·권종·수량·확인 결과에 따라 달라지고, 담당자 확인 단계에서 최종 금액이 확정돼요.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPLY ================= -->
+  <section class="sec" id="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">신청서 ✍️</span>
+          <h2 class="sec-title">금액만 정하면 끝나요</h2>
+          <p class="sec-desc">종류와 액면가를 고르면 받을 금액이 바로 계산돼요. 확인까지 평균 5분이에요.</p>
+        </div>
+        <div class="sec-tools">
+          <button type="button" class="mode-chip" id="modeSwap">
+            <span id="modeChipText">💸 내 상품권 팔기</span>
+            <span class="mc-swap">바꾸기</span>
+          </button>
+          <div class="sec-hours">운영시간 <b>10:00 – 19:00</b> · 점심 <b>12:00 – 13:00</b></div>
+        </div>
+      </div>
+
+      <div class="apply-wrap">
+        <form class="form-card" id="applyForm" novalidate>
+          <div class="form-top">
+            <div class="form-title"><span class="ft-emoji" aria-hidden="true">🧾</span>신청서 작성</div>
+            <div class="form-stamp"><span class="dot"></span>접수 시각 <span id="formClock">16:32:10</span></div>
+          </div>
+
+          <div class="notice-demo">
+            <span class="nd-emoji" aria-hidden="true">⚠️</span>
+            <span><b>시안(데모) 화면이에요.</b> 실제 접수나 거래는 되지 않아요. 진짜 핀번호나 계좌번호는 넣지 마세요!</span>
+          </div>
+
+          <div class="fgrid">
+            <div class="field full">
+              <label for="cardSelect">상품권 종류 <span class="req">필수</span></label>
+              <select class="inp" id="cardSelect" name="card" required></select>
+              <div class="hint" id="cardHint">신세계 · 롯데 · 현대 · 컬쳐랜드 · 스타벅스 · 구글기프트 · 해피머니 · 도서문화</div>
+            </div>
+
+            <div class="field">
+              <label for="denomSelect">권종 / 액면가 <span class="req">필수</span></label>
+              <select class="inp" id="denomSelect" name="denom">
+                <option value="10000">1만 원권</option>
+                <option value="30000">3만 원권</option>
+                <option value="50000">5만 원권</option>
+                <option value="100000" selected>10만 원권</option>
+                <option value="300000">30만 원권</option>
+                <option value="500000">50만 원권</option>
+                <option value="custom">직접 입력</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="qtyInput">수량 <span class="req">필수</span></label>
+              <div class="inp-unit">
+                <input class="inp inpex" id="qtyInput" name="qty" type="number" inputmode="numeric" min="1" max="100" step="1" value="1">
+                <span class="unit">매</span>
+              </div>
+            </div>
+
+            <div class="field full" id="customWrap" hidden>
+              <label for="customInput">직접 입력 액면가 <span class="opt">1만 원 이상</span></label>
+              <div class="inp-unit">
+                <input class="inp inpex" id="customInput" name="custom" type="number" inputmode="numeric" min="10000" step="10000" placeholder="예: 200000">
+                <span class="unit">원</span>
+              </div>
+              <div class="hint">상품권 1매 기준 액면가를 적어 주세요.</div>
+            </div>
+
+            <div class="field full">
+              <div class="face-line">
+                <span>총 액면가</span>
+                <b class="num" id="faceTotal">100,000원</b>
+              </div>
+            </div>
+
+            <div class="field" id="bankWrap">
+              <label for="bankSelect">정산받을 은행 <span class="req">필수</span></label>
+              <select class="inp" id="bankSelect" name="bank">
+                <option value="">은행 선택</option>
+                <option>KB국민은행</option>
+                <option>신한은행</option>
+                <option>우리은행</option>
+                <option>하나은행</option>
+                <option>NH농협은행</option>
+                <option>IBK기업은행</option>
+                <option>카카오뱅크</option>
+                <option>토스뱅크</option>
+                <option>케이뱅크</option>
+                <option>SC제일은행</option>
+                <option>부산은행</option>
+                <option>광주은행</option>
+                <option>전북은행</option>
+                <option>대구은행</option>
+              </select>
+            </div>
+
+            <div class="field" id="acctWrap">
+              <label for="acctInput">계좌번호 <span class="req">필수</span></label>
+              <input class="inp" id="acctInput" name="account" type="text" inputmode="numeric" placeholder="숫자만 입력" autocomplete="off">
+            </div>
+
+            <div class="field full" id="holderWrap">
+              <label for="holderInput">예금주 <span class="req">필수</span></label>
+              <input class="inp" id="holderInput" name="holder" type="text" placeholder="예금주 이름" autocomplete="off">
+            </div>
+
+            <div class="field full" id="emailWrap" hidden>
+              <label for="emailInput">상품권 받을 이메일 <span class="req">필수</span></label>
+              <input class="inp" id="emailInput" name="email" type="email" placeholder="name@example.com" autocomplete="off">
+            </div>
+
+            <div class="field" id="contactWrap">
+              <label for="contactInput">연락처 <span class="req">필수</span></label>
+              <input class="inp" id="contactInput" name="contact" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+            </div>
+
+            <div class="field full" id="pinWrap">
+              <label for="pinInput">핀번호 · 바코드 번호 <span class="opt">선택</span></label>
+              <textarea class="inp" id="pinInput" name="pin" placeholder="핀번호는 확인 단계에서 안전하게 전달할 수 있어요. 시안에서는 입력하지 마세요."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="memoInput">메모 <span class="opt">선택</span></label>
+              <input class="inp" id="memoInput" name="memo" type="text" placeholder="예: 5만 원권 2매, 오후 입금 희망">
+            </div>
+          </div>
+
+          <div class="agree" id="agreeWrap">
+            <input type="checkbox" id="agreeInput">
+            <label for="agreeInput">
+              <a href="#guide">이용약관</a> 및 개인정보 수집·이용에 동의해요. (시안용 동의 항목)
+            </label>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" class="btn btn-ghost" id="resetBtn">처음부터</button>
+            <button type="submit" class="btn btn-primary">금액 확인하기</button>
+          </div>
+        </form>
+
+        <div class="apply-side">
+        <aside class="calc" aria-label="예상 금액">          <div class="calc-head">
+            <span class="calc-title" id="settleTitle">총 받는 금액</span>
+            <span class="calc-chip mint" id="settleChip">매입 · 93%</span>
+          </div>
+          <div class="calc-amount">
+            <strong class="num" id="settleAmount">93,000</strong>
+            <span class="unit">원</span>
+          </div>
+          <div class="calc-sub" id="settleSub">신세계 상품권 10만 원권 1매</div>
+
+          <dl class="calc-list">
+            <div class="brk-row"><dt>총 액면가</dt><dd class="num" id="brkFace">100,000원</dd></div>
+            <div class="brk-row"><dt id="brkRateLabel">적용 매입률</dt><dd class="num" id="brkRate">93%</dd></div>
+            <div class="brk-row"><dt id="brkFeeLabel">차감액 (수수료 포함)</dt><dd class="num" id="brkFee">7,000원</dd></div>
+            <div class="brk-row total"><dt id="brkTotalLabel">정산 예정 금액</dt><dd class="num" id="brkTotal">93,000원</dd></div>
+          </dl>
+
+          <div class="calc-warn" id="settleWarn">
+            <span aria-hidden="true">🙏</span>
+            <span id="settleWarnText">1회 신청 한도는 500만 원이에요.</span>
+          </div>
+
+          <button type="submit" form="applyForm" class="btn btn-primary calc-btn settle-cta">
+            <span aria-hidden="true">✅</span>
+            <span id="calcBtnText">이대로 신청하기</span>
+          </button>
+          <div class="calc-foot">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span id="settleFootText">계좌정보는 정산에만 써요</span>
+          </div>
+          <div class="calc-note" id="calcNote">예시 요율로 계산한 참고 금액이에요. 확인 결과에 따라 조금 달라질 수 있어요.</div>
+        </aside>
+        <div class="trust-mini">
+          <div class="tm-row"><span class="tm-ic" aria-hidden="true">⚡</span><span>확인되면 <b style="color:var(--ink)">바로 처리</b>돼요</span></div>
+          <div class="tm-row"><span class="tm-ic" aria-hidden="true">🔒</span><span>입력한 정보는 <b style="color:var(--ink)">목적에만</b> 써요</span></div>
+          <div class="tm-row"><span class="tm-ic" aria-hidden="true">🙅</span><span>수수료 <b style="color:var(--ink)">0원</b>, 숨은 비용 없어요</span></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATUS ================= -->
+  <section class="sec" id="status">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">정산 소식 🔥</span>
+          <h2 class="sec-title">방금 정산 완료된 건들</h2>
+          <p class="sec-desc">실시간으로 올라오는 정산 소식이에요. 접수 → 확인 → 입금까지 한눈에 볼 수 있어요.</p>
+        </div>
+        <div class="sec-side">오늘 접수 <b>128건</b> · 평균 <b>3분</b></div>
+      </div>
+
+      <div class="feed-head">
+        <span class="live-badge"><span class="dot" style="background:#D6402C"></span>LIVE</span>
+        <span>최근 갱신 <b id="statusTime" style="color:var(--ink)">16:32:10</b></span>
+        <span style="margin-left:auto">예시 데이터 · 시안 화면</span>
+      </div>
+
+      <div class="feed" id="statusRows" aria-live="polite"></div>
+
+      <div class="feed-foot">
+        <div class="feed-counts">
+          <span>접수대기 <b id="cntWait">2</b></span>
+          <span>확인중 <b id="cntCheck">2</b></span>
+          <span>입금완료 <b id="cntDone">4</b></span>
+        </div>
+        <span>8초마다 상태가 한 단계씩 넘어가요 (시안)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="sec" id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">이용 안내 🙌</span>
+          <h2 class="sec-title">처음이어도 어렵지 않아요</h2>
+          <p class="sec-desc">정산 기준과 유의사항만 미리 봐 두면 끝이에요.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="g-card">
+          <span class="g-emoji o" aria-hidden="true">⏱️</span>
+          <h3>얼마나 걸려요?</h3>
+          <p>운영시간 내 접수는 <b>평균 5분 이내 확인</b>, 확인 즉시 계좌로 입금돼요. 19시 이후 접수는 다음 영업일 오전에 처리돼요.</p>
+          <div class="g-mini"><span>운영시간</span><b>10:00 – 19:00</b></div>
+        </div>
+        <div class="g-card">
+          <span class="g-emoji m" aria-hidden="true">🪙</span>
+          <h3>수수료는요?</h3>
+          <p>팔기·구매 모두 <b>별도 수수료 0원</b>이에요. 시세표에 적힌 요율이 그대로 적용되고, 입금 수수료도 없어요.</p>
+          <div class="g-mini"><span>정산 수수료</span><b>0원</b></div>
+        </div>
+        <div class="g-card">
+          <span class="g-emoji y" aria-hidden="true">🔒</span>
+          <h3>안전한가요?</h3>
+          <p>핀번호는 <b>확인 단계에서만</b> 쓰고 정산 후 바로 폐기해요. 발행사 약관상 양도가 제한된 상품권은 매입이 어려울 수 있어요.</p>
+          <div class="g-mini"><span>개인정보</span><b>정산 목적만 사용</b></div>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary><span>어떤 상품권을 매입하나요?</span><span class="q-ico" aria-hidden="true">−</span></summary>
+          <div class="faq-a">신세계·롯데·현대·컬쳐랜드·스타벅스 e-Gift·구글 기프트카드·해피머니·도서문화상품권을 기준으로 안내하고 있어요. 지류·모바일 권종에 따라 요율이 달라질 수 있고, 목록에 없는 상품권은 문의 후 확인해 드려요.</div>
+        </details>
+        <details>
+          <summary><span>정산 금액은 어떻게 계산되나요?</span><span class="q-ico" aria-hidden="true">+</span></summary>
+          <div class="faq-a">총 액면가에 해당 권종의 매입률을 곱해요. 예를 들어 10만 원권 신세계 상품권을 93%로 매입하면 93,000원을 받아요. 신청서에서 액면가와 수량을 바꾸면 예상 금액이 바로 갱신돼요.</div>
+        </details>
+        <details>
+          <summary><span>핀번호는 언제 전달하나요?</span><span class="q-ico" aria-hidden="true">+</span></summary>
+          <div class="faq-a">신청서에는 핀번호를 적지 않아도 돼요. 담당자가 접수 내용을 확인한 뒤 안전한 채널로 요청하고, 확인·정산이 끝난 핀번호는 바로 폐기해요.</div>
+        </details>
+        <details>
+          <summary><span>구매한 상품권은 어떻게 받나요?</span><span class="q-ico" aria-hidden="true">+</span></summary>
+          <div class="faq-a">모바일 상품권은 결제 확인 후 입력한 이메일이나 연락처로 핀번호·바코드 이미지를 보내 드려요. 지류 상품권은 별도 안내에 따라 등기 또는 직접 수령으로 진행돼요.</div>
+        </details>
+        <details>
+          <summary><span>취소나 환불이 가능한가요?</span><span class="q-ico" aria-hidden="true">+</span></summary>
+          <div class="faq-a">핀번호를 받기 전에는 취소할 수 있어요. 받은 뒤에는 상품권 특성상 환불이 어려우니 권종과 금액을 확인하고 신청해 주세요.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7.5h16v3a2.6 2.6 0 0 0 0 5.2v3.1H4v-3.1a2.6 2.6 0 0 0 0-5.2V7.5z"/>
+              <path d="M14.2 8v9" stroke-dasharray="2 2.6"/>
+            </svg>
+          </span>
+          <span class="brand-word"><b style="font-size:19px">00티켓</b><small>00 TICKET</small></span>
+        </a>
+        <p class="foot-desc">
+          원화 상품권 매입·구매 시세를 한 화면에서 확인하고 신청하는 서비스예요.
+          이 페이지는 디자인 시안이라 실제 접수·입금·상품권 거래는 이루어지지 않아요.
+        </p>
+      </div>
+      <dl class="foot-info">
+        <dt>상호</dt><dd>00티켓 (가칭)</dd>
+        <dt>사업자등록번호</dt><dd>000-00-00000 (가안)</dd>
+        <dt>통신판매업</dt><dd>확정 후 반영</dd>
+        <dt>운영시간</dt><dd>평일 10:00 – 19:00</dd>
+        <dt>취급 범위</dt><dd>원화 상품권 매입·구매만</dd>
+      </dl>
+    </div>
+    <div class="foot-legal">
+      <span class="demo-pill">🧪 시안(데모) 화면</span><br>
+      본 시안은 원화 상품권 매입·구매만 다루며, 상품권 발행사의 이용약관과 관련 법령을 준수합니다. 표시된 시세·접수 내역은 모두 예시 데이터입니다.
+      <br>© 2026 00 TICKET. Preview prototype.
+    </div>
+  </div>
+</footer>
+
+<div class="mobar" id="mobar">
+  <div class="mobar-txt">
+    <small id="mobarLabel">총 받는 금액</small>
+    <strong class="num" id="mobarAmount">93,000원</strong>
+  </div>
+  <button type="submit" form="applyForm" class="btn btn-primary">신청하기</button>
+</div>
+
+<!-- modal -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-ic" aria-hidden="true">🎉</div>
+      <h3 id="modalTitle">신청이 접수됐어요!</h3>
+      <p>확인 후 등록한 연락처로 알려드릴게요.</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-amount">
+        <small id="mAmountLabel">받는 금액</small>
+        <strong class="num" id="mAmount">93,000원</strong>
+      </div>
+      <dl class="m-rows">
+        <div class="m-row"><dt>접수번호</dt><dd class="m-no" id="mNo">TK-1212-0000</dd></div>
+        <div class="m-row"><dt>신청 유형</dt><dd id="mType">상품권 팔기 (매입)</dd></div>
+        <div class="m-row"><dt>상품권</dt><dd id="mCard">신세계 상품권 · 10만 원권</dd></div>
+        <div class="m-row"><dt>총 액면가</dt><dd class="num" id="mFace">100,000원</dd></div>
+        <div class="m-row"><dt>진행 상태</dt><dd><span class="fi-chip chip-wait" id="mStatus">접수대기</span></dd></div>
+      </dl>
+      <p class="modal-note">시안 화면이라 실제 접수나 입금은 처리되지 않았어요. 알림 봇 연동 전까지는 화면 동작만 확인할 수 있어요.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" id="modalClose">닫기</button>
+      <button type="button" class="btn btn-primary" id="modalAgain">한 번 더</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- data ---------- */
+  var CARDS = [
+    {id:'shinsegae', name:'신세계 상품권', mark:'신', bg:'#FFF0E2', fg:'#E85D00', note:'모바일 · 지류 / 1만 원권부터', buy:93, sell:96, time:'즉시 입금'},
+    {id:'lotte',     name:'롯데 상품권', mark:'롯', bg:'#FFECEF', fg:'#E23B5B', note:'모바일 · 지류 / 1만 원권부터', buy:92, sell:95, time:'즉시 입금'},
+    {id:'hyundai',   name:'현대 상품권', mark:'현', bg:'#EAF1FF', fg:'#2563EB', note:'모바일 · 지류 / 5만 원권부터', buy:92, sell:95, time:'즉시 입금'},
+    {id:'culture',   name:'컬쳐랜드 문화상품권', mark:'컬', bg:'#E4FAF2', fg:'#009363', note:'모바일 전용 / 1만 원권부터', buy:90, sell:94, time:'5분 내'},
+    {id:'starbucks', name:'스타벅스 e-Gift', mark:'스', bg:'#E9F7EE', fg:'#1D7A45', note:'모바일 교환권 / 1만 원권부터', buy:91, sell:95, time:'5분 내'},
+    {id:'google',    name:'구글 기프트카드', mark:'G', bg:'#FFF0EC', fg:'#EA4335', note:'모바일 코드 / 1만 원권부터', buy:90, sell:94, time:'10분 내'},
+    {id:'happymoney',name:'해피머니 상품권', mark:'해', bg:'#FFF6DC', fg:'#C98410', note:'모바일 · 지류 / 1만 원권부터', buy:91, sell:95, time:'즉시 입금'},
+    {id:'book',      name:'도서문화상품권', mark:'도', bg:'#F2EEFF', fg:'#6D3BE8', note:'모바일 · 지류 / 1만 원권부터', buy:90, sell:94, time:'5분 내'}
+  ];
+  var DENOMS = {10000:'1만 원권',30000:'3만 원권',50000:'5만 원권',100000:'10만 원권',300000:'30만 원권',500000:'50만 원권'};
+
+  var state = {
+    mode:'buy',            // buy = 내 상품권 팔기(매입), sell = 할인 상품권 구매
+    selected:'shinsegae',
+    denom:'100000',
+    qty:1,
+    custom:''
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function won(n){ return Number(n).toLocaleString('ko-KR'); }
+  function card(id){ for(var i=0;i<CARDS.length;i++){ if(CARDS[i].id===id) return CARDS[i]; } return CARDS[0]; }
+  function rateOf(c){ return state.mode==='buy' ? c.buy : c.sell; }
+  function qtyVal(){ return Math.max(1, Math.min(100, parseInt(state.qty,10)||1)); }
+
+  /* ---------- clock ---------- */
+  function p2(n){ return (n<10?'0':'')+n; }
+  function hhmmss(d){ return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds()); }
+  function hhmm(d){ return p2(d.getHours())+':'+p2(d.getMinutes()); }
+  var elQuote=$('quoteTime'), elForm=$('formClock'), elStatus=$('statusTime'), elBoard=$('boardTime');
+  function tick(){
+    var d=new Date();
+    if(elForm) elForm.textContent=hhmmss(d);
+    if(elQuote) elQuote.textContent=hhmmss(d);
+    if(elStatus) elStatus.textContent=hhmmss(d);
+    if(elBoard) elBoard.textContent=hhmm(d);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------- rate tiles ---------- */
+  function renderRates(){
+    var box = $('rateRows');
+    box.innerHTML='';
+    var isBuy = state.mode==='buy';
+
+    CARDS.forEach(function(c){
+      var r = rateOf(c);
+      var price = Math.round(100000*r/100);
+      var el = document.createElement('div');
+      el.className = 'tile rate-row' + (c.id===state.selected?' sel':'');
+      el.setAttribute('role','button');
+      el.setAttribute('tabindex','0');
+      el.setAttribute('aria-pressed', c.id===state.selected ? 'true':'false');
+      el.setAttribute('aria-label', c.name+' '+(isBuy?'매입':'판매')+' '+r+'% · 신청서에 담기');
+      el.dataset.id = c.id;
+      el.innerHTML =
+        '<div class="tile-top">'+
+          '<span class="tile-mark" style="background:'+c.bg+';color:'+c.fg+'">'+c.mark+'</span>'+
+          '<span class="tile-tag '+(isBuy?'tag-mint':'tag-orange')+'">'+r+'% '+(isBuy?'매입!':'판매!')+'</span>'+
+        '</div>'+
+        '<div class="tile-name">'+c.name+'</div>'+
+        '<div class="tile-note">'+c.note+'</div>'+
+        '<div class="tile-foot">'+
+          '<span class="tile-price"><small>10만 원 기준</small><b class="num">'+won(price)+'원</b></span>'+
+          '<span class="tile-go" aria-hidden="true">→</span>'+
+        '</div>';
+
+      function pick(e){ e.preventDefault(); selectCard(c.id, true); }
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ pick(e); }
+      });
+      box.appendChild(el);
+    });
+  }
+
+  function renderSelect(){
+    var sel = $('cardSelect');
+    sel.innerHTML='';
+    CARDS.forEach(function(c){
+      var o=document.createElement('option');
+      o.value=c.id;
+      o.textContent=c.name+' ('+(state.mode==='buy'?('매입 '+c.buy+'%'):('구매 '+c.sell+'%'))+')';
+      if(c.id===state.selected) o.selected=true;
+      sel.appendChild(o);
+    });
+  }
+
+  function selectCard(id, scroll){
+    state.selected = id;
+    renderRates();
+    renderSelect();
+    renderSummary();
+    var hint = $('cardHint');
+    if(hint){
+      hint.textContent = '‘'+card(id).name+'’ 신청서에 담았어요!';
+      hint.style.color = 'var(--orange-d)';
+    }
+    if(scroll){
+      var target = document.getElementById('apply');
+      if(target && target.scrollIntoView){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }
+  }
+
+  function setMode(m){
+    state.mode = m;
+    var isBuy = m==='buy';
+    $('tabBuy').setAttribute('aria-selected', isBuy?'true':'false');
+    $('tabBuy').tabIndex = isBuy?0:-1;
+    $('tabSell').setAttribute('aria-selected', isBuy?'false':'true');
+    $('tabSell').tabIndex = isBuy?-1:0;
+    $('rateRows').setAttribute('aria-labelledby', isBuy?'tabBuy':'tabSell');
+
+    $('bankWrap').hidden = !isBuy;
+    $('acctWrap').hidden = !isBuy;
+    $('holderWrap').hidden = !isBuy;
+    $('emailWrap').hidden = isBuy;
+    $('pinWrap').hidden = !isBuy;
+
+    $('settleTitle').textContent = isBuy ? '총 받는 금액' : '총 내는 금액';
+    $('settleChip').className = 'calc-chip ' + (isBuy?'mint':'orange');
+    $('settleAmount').classList.toggle('pay', !isBuy);
+    $('settleFootText').textContent = isBuy ? '계좌정보는 정산에만 써요' : '결제 정보는 발송에만 써요';
+    $('brkRateLabel').textContent = isBuy ? '적용 매입률' : '적용 판매율';
+    $('brkFeeLabel').textContent = isBuy ? '차감액 (수수료 포함)' : '할인 금액';
+    $('brkTotalLabel').textContent = isBuy ? '정산 예정 금액' : '결제 예정 금액';
+    $('calcBtnText').textContent = isBuy ? '이대로 신청하기' : '구매 신청하기';
+    $('calcNote').textContent = isBuy
+      ? '예시 요율로 계산한 참고 금액이에요. 확인 결과에 따라 조금 달라질 수 있어요.'
+      : '예시 요율로 계산한 참고 금액이에요. 결제 전 최종 금액을 다시 확인해 드려요.';
+    $('mAmountLabel').textContent = isBuy ? '받는 금액' : '내는 금액';
+
+    var mc = $('modeChipText');
+    if(mc) mc.textContent = isBuy ? '💸 내 상품권 팔기' : '🛒 상품권 구매하기';
+
+    var ml = $('mobarLabel');
+    if(ml) ml.textContent = isBuy ? '총 받는 금액' : '총 내는 금액';
+
+    renderRates();
+    renderSelect();
+    renderSummary();
+    clearErrors();
+  }
+
+  /* ---------- calculation ---------- */
+  function faceValue(){
+    var unit = state.denom==='custom' ? Math.max(0, parseInt(state.custom||'0',10)||0) : parseInt(state.denom,10)||0;
+    return unit*qtyVal();
+  }
+  function renderSummary(){
+    var c = card(state.selected);
+    var isBuy = state.mode==='buy';
+    var face = faceValue();
+    var rate = rateOf(c);
+    var amount = isBuy ? Math.floor(face*rate/1000)*10 : Math.ceil(face*rate/1000)*10;
+    var diff = Math.max(0, face-amount);
+
+    $('settleAmount').textContent = won(amount);
+    $('settleChip').textContent = (isBuy?'매입 · ':'구매 · ')+rate+'%';
+
+    var unitLabel = state.denom==='custom' ? won(parseInt(state.custom||'0',10)||0)+'원권' : (DENOMS[state.denom]||'');
+    $('settleSub').textContent = c.name+' '+(unitLabel||'직접 입력')+' '+qtyVal()+'매';
+
+    $('brkFace').textContent = won(face)+'원';
+    $('brkRate').textContent = rate+'%';
+    $('brkFee').textContent = isBuy ? won(diff)+'원' : '-'+won(diff)+'원';
+    $('brkTotal').textContent = won(amount)+'원';
+    $('faceTotal').textContent = won(face)+'원';
+
+    var ma = $('mobarAmount');
+    if(ma) ma.textContent = won(amount)+'원';
+
+    var warn=$('settleWarn'), warnTxt=$('settleWarnText');
+    if(face < 10000){ warn.classList.add('show'); warnTxt.textContent='최소 신청 금액은 1만 원이에요.'; }
+    else if(face > 5000000){ warn.classList.add('show'); warnTxt.textContent='1회 신청 한도는 500만 원이에요. 나눠서 신청해 주세요.'; }
+    else { warn.classList.remove('show'); }
+  }
+
+  /* ---------- events ---------- */
+  $('tabBuy').addEventListener('click', function(){ setMode('buy'); });
+  $('tabSell').addEventListener('click', function(){ setMode('sell'); });
+  $('tabBuy').addEventListener('keydown', tabKeys);
+  $('tabSell').addEventListener('keydown', tabKeys);
+  function tabKeys(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      var m = state.mode==='buy'?'sell':'buy';
+      setMode(m);
+      $(m==='buy'?'tabBuy':'tabSell').focus();
+    }
+  }
+
+  $('modeSwap').addEventListener('click', function(){
+    setMode(state.mode==='buy'?'sell':'buy');
+    toast(state.mode==='buy' ? '내 상품권 팔기 모드로 바꿨어요' : '할인 상품권 구매 모드로 바꿨어요');
+  });
+
+  $('cardSelect').addEventListener('change', function(e){ selectCard(e.target.value, false); });
+  $('denomSelect').addEventListener('change', function(e){
+    state.denom = e.target.value;
+    $('customWrap').hidden = state.denom!=='custom';
+    if(state.denom==='custom'){ setTimeout(function(){ $('customInput').focus(); }, 30); }
+    renderSummary();
+  });
+  $('qtyInput').addEventListener('input', function(e){ state.qty = e.target.value; renderSummary(); });
+  $('customInput').addEventListener('input', function(e){ state.custom = e.target.value; renderSummary(); });
+
+  $('resetBtn').addEventListener('click', function(){
+    state.selected='shinsegae'; state.denom='100000'; state.qty=1; state.custom='';
+    $('denomSelect').value='100000'; $('qtyInput').value='1'; $('customInput').value='';
+    $('customWrap').hidden=true;
+    $('bankSelect').value=''; $('acctInput').value=''; $('holderInput').value='';
+    $('contactInput').value=''; $('emailInput').value=''; $('pinInput').value=''; $('memoInput').value='';
+    $('agreeInput').checked=false;
+    $('cardHint').textContent='신세계 · 롯데 · 현대 · 컬쳐랜드 · 스타벅스 · 구글기프트 · 해피머니 · 도서문화';
+    $('cardHint').style.color='';
+    clearErrors();
+    renderRates(); renderSelect(); renderSummary();
+    toast('입력한 내용을 지웠어요');
+  });
+
+  /* ---------- validation ---------- */
+  function fieldOf(el){ var p=el; while(p && !p.classList.contains('field') && !p.classList.contains('agree')){ p=p.parentNode; } return p; }
+  function markBad(el, msg){
+    var f = fieldOf(el);
+    if(!f) return;
+    f.classList.add('bad');
+    if(!f.querySelector('.err')){
+      var d=document.createElement('div'); d.className='err'; f.appendChild(d);
+    }
+    f.querySelector('.err').textContent = msg;
+    el.setAttribute('aria-invalid','true');
+  }
+  function clearErrors(){
+    var els=document.querySelectorAll('.field.bad,.agree.bad');
+    for(var i=0;i<els.length;i++){ els[i].classList.remove('bad'); }
+    var inv=document.querySelectorAll('[aria-invalid="true"]');
+    for(var j=0;j<inv.length;j++){ inv[j].removeAttribute('aria-invalid'); }
+    var errs=document.querySelectorAll('.err');
+    for(var k=0;k<errs.length;k++){ errs[k].textContent=''; }
+  }
+
+  function validate(){
+    clearErrors();
+    var first=null;
+    function bad(el,msg){ markBad(el,msg); if(!first) first=el; }
+
+    var contact=$('contactInput');
+    if(!contact.value.trim()) bad(contact,'연락처를 적어 주세요.');
+    else if(contact.value.replace(/[^0-9]/g,'').length<9) bad(contact,'연락처를 정확히 적어 주세요.');
+
+    if(state.mode==='buy'){
+      if(!$('bankSelect').value) bad($('bankSelect'),'정산받을 은행을 골라 주세요.');
+      var acct=$('acctInput');
+      if(!acct.value.trim()) bad(acct,'계좌번호를 적어 주세요.');
+      else if(acct.value.replace(/[^0-9]/g,'').length<8) bad(acct,'계좌번호를 정확히 적어 주세요.');
+      if(!$('holderInput').value.trim()) bad($('holderInput'),'예금주 이름을 적어 주세요.');
+    }else{
+      var email=$('emailInput');
+      if(!email.value.trim()) bad(email,'상품권 받을 이메일을 적어 주세요.');
+      else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) bad(email,'이메일 형식을 확인해 주세요.');
+    }
+
+    if(faceValue()<10000) bad($('customInput'),'최소 신청 금액은 1만 원이에요.');
+    else if(faceValue()>5000000) bad($('qtyInput'),'1회 신청 한도는 500만 원이에요.');
+
+    var agree=$('agreeInput');
+    if(!agree.checked){ fieldOf(agree).classList.add('bad'); if(!first) first=agree; }
+
+    if(first){
+      if(first.scrollIntoView) first.scrollIntoView({behavior:'smooth',block:'center'});
+      try{ first.focus({preventScroll:true}); }catch(err){ first.focus(); }
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- submit ---------- */
+  var seq = 1042;
+  $('applyForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validate()){ toast('빠진 항목이 있어요. 확인해 주세요!'); return; }
+
+    var c=card(state.selected);
+    var isBuy=state.mode==='buy';
+    var face=faceValue();
+    var rate=rateOf(c);
+    var amount=isBuy?Math.floor(face*rate/1000)*10:Math.ceil(face*rate/1000)*10;
+    var now=new Date();
+    var no='TK-'+p2(now.getMonth()+1)+p2(now.getDate())+'-'+(++seq);
+    var denomLabel = state.denom==='custom' ? (won(parseInt(state.custom||'0',10)||0)+'원권') : DENOMS[state.denom];
+
+    $('mNo').textContent=no;
+    $('mType').textContent=isBuy?'상품권 팔기 (매입)':'상품권 구매';
+    $('mCard').textContent=c.name+' · '+denomLabel;
+    $('mFace').textContent=won(face)+'원';
+    $('mAmount').textContent=won(amount)+'원';
+    $('mAmount').classList.toggle('pay', !isBuy);
+
+    openModal();
+    addStatusRow({no:no, id:c.id, type:isBuy?'매입':'구매', card:c.name, amount:amount, status:'접수대기', time:hhmm(now)});
+  });
+
+  function openModal(){
+    var ov=$('overlay');
+    ov.hidden=false;
+    ov.classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(function(){ $('modalClose').focus(); },40);
+  }
+  function closeModal(){
+    var ov=$('overlay');
+    ov.classList.remove('open');
+    ov.hidden=true;
+    document.body.style.overflow='';
+  }
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalAgain').addEventListener('click', function(){
+    closeModal();
+    var t=document.getElementById('apply');
+    if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('overlay').addEventListener('click', function(e){ if(e.target===$('overlay')) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('overlay').classList.contains('open')) closeModal(); });
+
+  /* ---------- live feed ---------- */
+  var STATUS = [
+    {no:'TK-1212-1042', id:'shinsegae', type:'매입', card:'신세계 상품권', amount:465000, status:'입금완료', time:'16:28'},
+    {no:'TK-1212-1041', id:'culture',   type:'구매', card:'컬쳐랜드 문화상품권', amount:94000, status:'확인중', time:'16:24'},
+    {no:'TK-1212-1040', id:'lotte',     type:'매입', card:'롯데 상품권', amount:184000, status:'입금완료', time:'16:21'},
+    {no:'TK-1212-1039', id:'starbucks', type:'매입', card:'스타벅스 e-Gift', amount:91000, status:'확인중', time:'16:17'},
+    {no:'TK-1212-1038', id:'google',    type:'구매', card:'구글 기프트카드', amount:188000, status:'입금완료', time:'16:12'},
+    {no:'TK-1212-1037', id:'hyundai',   type:'매입', card:'현대 상품권', amount:276000, status:'접수대기', time:'16:09'},
+    {no:'TK-1212-1036', id:'happymoney',type:'매입', card:'해피머니 상품권', amount:91000, status:'입금완료', time:'16:05'},
+    {no:'TK-1212-1035', id:'shinsegae', type:'구매', card:'신세계 상품권', amount:96000, status:'입금완료', time:'16:02'}
+  ];
+  var chipOf={ '접수대기':'chip-wait', '확인중':'chip-check', '입금완료':'chip-done' };
+  var statusOf={ '접수대기':'접수대기', '확인중':'확인중', '입금완료':'입금완료' };
+
+  function renderStatus(){
+    var box=$('statusRows');
+    box.innerHTML='';
+    STATUS.slice(0,8).forEach(function(r){
+      var c=card(r.id||'shinsegae');
+      var row=document.createElement('div');
+      row.className='st-row feed-item';
+      row.dataset.no=r.no;
+      row.innerHTML=
+        '<span class="fi-mark" style="background:'+c.bg+';color:'+c.fg+'" aria-hidden="true">'+c.mark+'</span>'+
+        '<span class="fi-main">'+
+          '<span class="fi-top"><span class="fi-name">'+r.card+'</span><span class="fi-amt num'+(r.type==='매입'?'':' out')+'">'+(r.type==='매입'?'+':'−')+won(r.amount)+'원</span></span>'+
+          '<span class="fi-meta"><span class="st-no">'+r.no+'</span><span class="fi-type">'+r.type+'</span><span class="fi-time">'+r.time+'</span></span>'+
+        '</span>'+
+        '<span class="fi-chip '+chipOf[r.status]+'">'+statusOf[r.status]+'</span>';
+      box.appendChild(row);
+    });
+    renderCounts();
+  }
+  function renderCounts(){
+    var w=0,ck=0,d=0;
+    STATUS.forEach(function(r){ if(r.status==='접수대기')w++; else if(r.status==='확인중')ck++; else d++; });
+    if($('cntWait')) $('cntWait').textContent=w;
+    if($('cntCheck')) $('cntCheck').textContent=ck;
+    if($('cntDone')) $('cntDone').textContent=d;
+  }
+  function addStatusRow(r){
+    STATUS.unshift(r);
+    STATUS=STATUS.slice(0,8);
+    renderStatus();
+    var row=document.querySelector('.st-row[data-no="'+r.no+'"]');
+    if(row){
+      row.classList.add('flash');
+      setTimeout(function(){ row.classList.remove('flash'); },1800);
+    }
+  }
+  function advance(){
+    for(var i=0;i<STATUS.length;i++){
+      if(STATUS[i].status==='확인중'){ STATUS[i].status='입금완료'; renderStatus(); return; }
+    }
+    for(var j=0;j<STATUS.length;j++){
+      if(STATUS[j].status==='접수대기'){ STATUS[j].status='확인중'; renderStatus(); return; }
+    }
+  }
+  setInterval(advance, 8000);
+
+  /* ---------- toast ---------- */
+  var toastTimer=null;
+  function toast(msg){
+    var t=$('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove('show'); },2400);
+  }
+
+  /* ---------- nav active ---------- */
+  var navLinks=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var id='#'+en.target.id;
+        navLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')===id); });
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    secs.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* ---------- init ---------- */
+  renderRates();
+  renderSelect();
+  renderStatus();
+  renderSummary();
+})();
+</script>
+</body>
+</html>
